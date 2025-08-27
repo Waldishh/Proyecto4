@@ -1,0 +1,73 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Registro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+
+<body>
+    <div class="container" id="container">
+
+        <!-- Registro -->
+        <div class="form-container sign-up-container">
+            <form id="registerForm">
+                <h1>Crear Cuenta</h1>
+                <input type="text" name="nombre" placeholder="Nombre" required>
+                <input type="text" name="apellido" placeholder="Apellido" required>
+                <input type="text" name="usuario" placeholder="Usuario" required>
+                <input type="email" name="correo" placeholder="Correo" required>
+                <input type="password" name="clave" id="claveRegistro" placeholder="Contraseña" required>
+                <input type="password" name="clave2" id="claveRegistro2" placeholder="Repetir Contraseña" required>
+
+                <label class="show-password">
+                    <input type="checkbox" id="mostrarRegistro"> Mostrar contraseña
+                </label>
+
+                <button type="submit">Registrarse</button>
+                <p id="mensajeRegister"></p>
+            </form>
+        </div>
+
+        <!-- Login -->
+        <div class="form-container sign-in-container">
+            <form id="loginForm">
+                <h1>Iniciar Sesión</h1>
+                <input type="text" name="usuario" placeholder="Usuario" required>
+                <input type="password" name="clave" id="claveLogin" placeholder="Contraseña" required>
+
+                <label class="show-password">
+                    <input type="checkbox" id="mostrarLogin"> Mostrar contraseña
+                </label>
+
+                <button type="submit">Ingresar</button>
+                <p id="mensaje"></p>
+            </form>
+        </div>
+
+        <!-- Overlay -->
+        <div class="overlay-container">
+            <div class="overlay">
+                <div class="overlay-panel overlay-left">
+                    <h1>¡Bienvenido de nuevo!</h1>
+                    <p>Si ya tienes cuenta, inicia sesión aquí.</p>
+                    <button class="ghost" id="showLogin">Iniciar Sesión</button>
+                </div>
+                <div class="overlay-panel overlay-right">
+                    <h1>¡Hola!</h1>
+                    <p>Regístrate y empieza a usar el sistema.</p>
+                    <button class="ghost" id="showRegister">Registrarse</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='login.js') }}"></script>
+</body>
+
+</html>

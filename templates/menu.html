@@ -1,0 +1,26 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Menú - Salteñería</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+</head>
+
+<body>
+    <h1>Bienvenido {{ session['usuario'] }}</h1>
+
+    <div class="menu-buttons">
+        <a href="{{ url_for('inicio') }}" class="btn">Inicio</a>
+        <a href="{{ url_for('ventas') }}" class="btn">Ventas</a>
+        <a href="{{ url_for('reservas') }}" class="btn">Reservas</a>
+        <a href="{{ url_for('productos') }}" class="btn">Productos</a>
+        <a href="{{ url_for('reportes') }}" class="btn">Reportes</a>
+    </div>
+
+    <a href="{{ url_for('logout') }}" class="btn-logout">Cerrar sesión</a>
+</body>
+
+</html>
